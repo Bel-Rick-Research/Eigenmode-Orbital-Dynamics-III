@@ -3,7 +3,7 @@
 **Paper Title:** Eigenmode Orbital Dynamics III: Radial Medium Gradients, Spacecraft Asteroid Discharges, and Heliospheric Squeeze-Bore Driving  
 **Author:** Rick Drayson  
 **Affiliation:** Bel-Rick Research  
-**Revision:** 1.2.0 (Continuum Mode Separation Edition)  
+**Revision:** 1.3.0 (Electrodynamic Sheath Rigor & PDF Typography Edition)  
 **Date:** March 2026 / Revised December 2026  
 
 ---

@@ -4,10 +4,10 @@
 **Framework:** Scale-Invariant Magnetohydrodynamic Wave Mechanics & Continuum Dielectric Lattice  
 **Author:** Rick Drayson  
 **Affiliation:** Bel-Rick Research  
-**Version:** 1.2.0 (Continuum Mode Separation Edition — Revised Peer-Review Manuscript)  
+**Version:** 1.3.0 (Electrodynamic Sheath Rigor & PDF Typography Edition — Revised Peer-Review Manuscript)  
 **Date:** March 2026 / Revised December 2026  
 **Status:** Public Research Manuscript (Companion to Papers 1 & 2)  
-**Preprint Repositories:** [Zenodo: 10.5281/zenodo.24906811](https://doi.org/10.5281/zenodo.24906811) | [GitHub: Bel-Rick-Research/Eigenmode-Orbital-Dynamics-III](https://github.com/Bel-Rick-Research/Eigenmode-Orbital-Dynamics-III)  
+**Preprint Repositories:** [Zenodo: 10.5281/zenodo.24906810](https://doi.org/10.5281/zenodo.24906810) | [GitHub: Bel-Rick-Research/Eigenmode-Orbital-Dynamics-III](https://github.com/Bel-Rick-Research/Eigenmode-Orbital-Dynamics-III)  
 
 ---
 
