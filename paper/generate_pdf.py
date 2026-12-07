@@ -239,13 +239,20 @@ hr {{
 
     # Render KaTeX via Brave headless dump-dom
     print("Executing KaTeX DOM expansion via Brave Headless...")
-    dump_cmd = f"flatpak run --command=sh com.brave.Browser -c 'brave --headless --no-sandbox --dump-dom {HTML_STAGE1}' > {HTML_STAGE2}"
+    dump_cmd = f"flatpak run --command=sh com.brave.Browser -c 'brave --headless --no-sandbox --virtual-time-budget=5000 {HTML_STAGE1} --dump-dom' > {HTML_STAGE2}"
     subprocess.run(dump_cmd, shell=True, check=True)
+
+    # Clean up stage 2 so scripts don't double-render during print
+    with open(HTML_STAGE2, "r", encoding="utf-8") as f:
+        stage2_text = f.read()
+    stage2_clean = re.sub(r'<script.*?</script>', '', stage2_text, flags=re.DOTALL)
+    with open(HTML_STAGE2, "w", encoding="utf-8") as f:
+        f.write(stage2_clean)
 
     # Print fully-rendered HTML to PDF via Brave Headless (write to /tmp first because of flatpak sandbox)
     tmp_pdf = "/tmp/eigenmode3_orbital_dynamics.pdf"
     print(f"Generating PDF via Brave Headless: {tmp_pdf}")
-    pdf_cmd = f"flatpak run com.brave.Browser --headless --no-sandbox --print-to-pdf={tmp_pdf} {HTML_STAGE2}"
+    pdf_cmd = f"flatpak run com.brave.Browser --headless --no-sandbox --virtual-time-budget=5000 --run-all-compositor-stages-before-draw --print-to-pdf={tmp_pdf} {HTML_STAGE2}"
     subprocess.run(pdf_cmd, shell=True, check=True)
 
     shutil.copyfile(tmp_pdf, PDF_OUT)
