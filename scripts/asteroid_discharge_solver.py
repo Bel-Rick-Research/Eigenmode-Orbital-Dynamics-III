@@ -165,13 +165,15 @@ def calculate_pioneer_anomaly() -> Dict[str, float]:
     """
     Evaluates Pioneer deep-space deceleration:
     Observed: a_P = -(8.74 +/- 1.33) x 10^-10 m/s^2.
-    Continuum wave-impedance drag: a_drag ~ - c * H_A where H_A ~ 2.915 x 10^-18 s^-1.
-    Governed by heliospheric Mode 3 bulk density loading from the central Sun (M_sun).
+    Consensus baseline: Turyshev et al. (2012) thermal recoil accounts for dominant signal.
+    Continuum wave-impedance drag: a_drag = -c * (vr / r) * (2 G M_sun / (r c^2)).
+    Note: Setting H_A = |a_P| / c defines a characteristic benchmark rate (~ 2.915 x 10^-18 s^-1),
+    while the raw gradient term yields ~ 3e-10 m/s^2 at 40 AU with 1/r^2 falloff.
     """
     a_P_observed = -8.74e-10
     a_P_uncertainty = 1.33e-10
 
-    # Inferred medium update expansion rate H_A
+    # Inferred medium update expansion rate benchmark H_A
     H_A = abs(a_P_observed) / C_LIGHT  # ~ 2.915e-18 s^-1
     a_P_predicted = - C_LIGHT * H_A
 

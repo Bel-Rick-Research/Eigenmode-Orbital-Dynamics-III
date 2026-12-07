@@ -252,7 +252,7 @@ hr {{
     # Print fully-rendered HTML to PDF via Brave Headless (write to /tmp first because of flatpak sandbox)
     tmp_pdf = "/tmp/eigenmode3_orbital_dynamics.pdf"
     print(f"Generating PDF via Brave Headless: {tmp_pdf}")
-    pdf_cmd = f"flatpak run com.brave.Browser --headless --no-sandbox --virtual-time-budget=5000 --run-all-compositor-stages-before-draw --print-to-pdf={tmp_pdf} {HTML_STAGE2}"
+    pdf_cmd = f"flatpak run com.brave.Browser --headless --no-sandbox --no-pdf-header-footer --virtual-time-budget=5000 --run-all-compositor-stages-before-draw --print-to-pdf={tmp_pdf} {HTML_STAGE2}"
     subprocess.run(pdf_cmd, shell=True, check=True)
 
     shutil.copyfile(tmp_pdf, PDF_OUT)
